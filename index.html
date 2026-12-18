@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sachin Pandey | Aspiring Data Analyst</title>
+<meta name="description" content="Sachin Pandey is an aspiring Data Analyst building a foundation in Python, SQL, Statistics, Data Analytics and Machine Learning through hands-on projects.">
+<meta name="theme-color" content="#0B1120">
+<meta property="og:title" content="Sachin Pandey | Aspiring Data Analyst">
+<meta property="og:description" content="Aspiring Data Analyst learning Python, SQL, Statistics, Machine Learning and Generative AI through hands-on projects.">
+<meta property="og:type" content="website">
+<!-- Add og:url and <link rel="canonical"> with your Portfolio URL once the site is live. -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B1120'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Arial' font-weight='700' text-anchor='middle' fill='%233B82F6'%3ESP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* ===== Theme tokens: edit these to retheme ===== */
+:root{
+  --bg:#0B1120;--surface:#111827;--surface-2:#172033;
+  --accent:#3B82F6;--accent-2:#8B5CF6;--text:#F9FAFB;--muted:#9CA3AF;--amber:#FBBF24;
+  --line:rgba(255,255,255,.1);--r-card:24px;--r-screen:28px;--gap:24px;
+  --font:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{background:var(--bg);color:var(--text);font:400 17px/1.6 var(--font);overflow-x:clip;
+  padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+a{color:inherit}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+section{padding:clamp(64px,10vw,128px) 0;scroll-margin-top:88px}
+h1,h2,h3{letter-spacing:-.03em;line-height:1.05}
+h2{font-size:clamp(32px,5vw,56px);font-weight:800;margin-bottom:16px}
+h3{font-size:20px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+.muted{color:var(--muted)}
+.label{font:400 12px var(--mono);letter-spacing:.08em;color:var(--muted)}
+.lead{max-width:62ch;color:var(--muted);margin-bottom:40px}
+:focus-visible{outline:2px solid #60A5FA;outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--accent);padding:8px 16px;border-radius:99px;z-index:99;color:#fff}
+.skip:focus{left:8px}
+
+/* Buttons and placeholders */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;
+  font:600 15px var(--font);border:1px solid var(--line);color:var(--text);background:transparent;text-decoration:none;cursor:pointer;transition:box-shadow .25s,border-color .25s,background .25s}
+.btn:hover{border-color:rgba(255,255,255,.35);box-shadow:0 0 24px rgba(59,130,246,.25)}
+.btn.pri{background:linear-gradient(135deg,#2563EB,#7C3AED);color:#fff;border-color:transparent}
+.btn.ghost{border-color:transparent;background:rgba(255,255,255,.06)}
+.placeholder{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1px dashed var(--amber);
+  color:var(--amber);border-radius:999px;font:400 13px var(--mono);cursor:not-allowed;text-align:center}
+.pill{display:inline-flex;align-items:center;min-height:32px;padding:0 14px;border:1px solid var(--line);border-radius:999px;font:400 12px var(--mono);color:var(--muted);background:rgba(255,255,255,.03)}
+
+/* Nav (blur lives on a pseudo-element so the fixed mobile sheet is not trapped) */
+.nav{position:sticky;top:0;z-index:50;padding-top:env(safe-area-inset-top)}
+.nav::before{content:"";position:absolute;inset:0;z-index:-1;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(11,17,32,.72);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:800;letter-spacing:-.02em;text-decoration:none;min-width:44px;min-height:44px;display:inline-flex;align-items:center;font-size:20px}
+#menu{display:flex;align-items:center;gap:28px}
+#menu a:not(.btn){text-decoration:none;color:var(--muted);position:relative;font-size:15px;transition:color .2s}
+#menu a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--text);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+#menu a:not(.btn):hover{color:var(--text)}#menu a:not(.btn):hover::after{transform:scaleX(1)}
+.burger{display:none;width:48px;height:48px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--text);cursor:pointer;align-items:center;justify-content:center}
+@media(max-width:819px){
+  .burger{display:inline-flex}
+  #menu{display:none;position:fixed;inset:calc(64px + env(safe-area-inset-top)) 0 0;background:var(--bg);flex-direction:column;align-items:stretch;gap:4px;padding:24px 20px}
+  #menu.open{display:flex}#menu a:not(.btn){font-size:26px;padding:12px 0;color:var(--text)}#menu .btn{margin-top:16px}
+}
+
+/* Hero: rounded "screen" with orb, dial, and a dark panel below */
+.hero{padding:clamp(24px,5vw,56px) 0 0}
+.screen{position:relative;overflow:hidden;border-radius:var(--r-screen);border:1px solid var(--line);background:var(--surface-2);
+  box-shadow:0 0 0 6px #070b14,0 40px 80px rgba(0,0,0,.55)}
+.orb{position:absolute;left:50%;top:42%;width:min(80%,680px);aspect-ratio:1;translate:calc(-50% + var(--mx,0px)) calc(-50% + var(--my,0px));
+  background:radial-gradient(circle at 35% 40%,rgba(96,165,250,.6),transparent 55%),radial-gradient(circle at 66% 52%,rgba(139,92,246,.55),transparent 55%),radial-gradient(circle at 50% 74%,rgba(192,132,252,.35),transparent 60%);
+  filter:blur(40px);animation:float 12s ease-in-out infinite;pointer-events:none}
+@keyframes float{50%{transform:scale(1.08) translateY(-3%)}}
+.screen-in{position:relative;text-align:center;padding:clamp(32px,6vw,72px) clamp(16px,4vw,48px) clamp(32px,5vw,56px)}
+.screen-in .t{font-weight:600;font-size:18px}
+.screen-in .sub{font-size:12px;color:var(--muted);margin-top:4px}
+.headline{display:flex;flex-direction:column;align-items:center;gap:8px;margin:clamp(24px,5vw,48px) 0}
+.dial{width:clamp(110px,22vw,230px);color:var(--muted);overflow:visible}
+.dial.left,.needle-svg{display:none}
+.needle-svg{width:clamp(48px,6vw,80px);overflow:visible}.needle-svg line{stroke:var(--text);stroke-width:1}.needle-svg circle{fill:var(--text)}
+.gauge{display:flex;flex-direction:column;align-items:center}.gauge small{font-size:13px}
+@media(min-width:760px){.dial.top{display:none}.dial.left{display:block;width:clamp(60px,8vw,110px)}.needle-svg{display:block;align-self:flex-start}}
+.dial line{stroke:currentColor;stroke-width:1;opacity:.6}
+.dial .needle{stroke:var(--text);opacity:1}.dial circle{fill:var(--text)}
+h1{font-size:clamp(46px,12vw,150px);font-weight:800;letter-spacing:-.05em;animation:rise .9s both}
+@keyframes rise{from{opacity:0;translate:0 24px}}
+@media(min-width:760px){.headline{flex-direction:row;justify-content:center;gap:clamp(16px,3vw,40px)}}
+.tag{max-width:34ch;margin:0 auto 28px;color:var(--text)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.dark{position:relative;background:#070b14 repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 9px);padding:24px clamp(16px,4vw,48px);display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-top:1px solid var(--line)}
+.dark .label{margin-right:auto}
+.dark .pill.on{border-color:var(--text);color:var(--text)}
+
+/* About */
+.about{display:grid;gap:48px}
+@media(min-width:820px){.about{grid-template-columns:1.3fr 1fr;align-items:center}}
+.about p{margin-bottom:16px;max-width:65ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.photo{width:min(280px,100%);aspect-ratio:4/5;margin-inline:auto;border-radius:var(--r-card);border:1px solid var(--line);overflow:hidden;
+  background:radial-gradient(circle at 30% 30%,rgba(96,165,250,.6),transparent 60%),radial-gradient(circle at 70% 70%,rgba(139,92,246,.55),transparent 60%),var(--surface)}
+.photo img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 20%}
+
+/* Cards */
+.grid{display:grid;gap:var(--gap);grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:28px;transition:transform .3s,border-color .3s,box-shadow .3s}
+.card:hover{transform:translateY(-4px);border-color:rgba(59,130,246,.6);box-shadow:0 0 30px rgba(59,130,246,.15)}
+.card svg.ic{width:28px;height:28px;stroke:#60A5FA;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:20px}
+.card p{color:var(--muted);margin:8px 0 20px;font-size:16px}
+.stage{display:flex;align-items:center;gap:12px}
+.segs{display:flex;gap:4px}.seg{width:22px;height:6px;border-radius:99px;background:rgba(255,255,255,.12);transition:background .5s calc(var(--i)*.15s)}
+.seg.on{background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+.js .stage:not(.in) .seg.on{background:rgba(255,255,255,.12)}
+
+/* Projects */
+.pcard{padding:0;background:transparent;border:0;display:flex;flex-direction:column;gap:16px}
+.pcard:hover{box-shadow:none;border:0}
+.pbox{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;transition:border-color .3s,box-shadow .3s;flex:1;display:flex;flex-direction:column}
+.pcard:hover .pbox{border-color:rgba(59,130,246,.7);box-shadow:0 0 30px rgba(59,130,246,.2)}
+.pimg{position:relative;aspect-ratio:16/10;display:flex;align-items:flex-end;padding:20px;
+  background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.65)),repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,transparent 1px 8px),radial-gradient(circle at 25% 35%,var(--c1),transparent 55%),radial-gradient(circle at 75% 65%,var(--c2),transparent 55%),#0e1526}
+.pimg h3{color:#fff;max-width:80%;font-size:22px}
+.num{position:absolute;top:16px;left:20px;font:400 12px var(--mono);color:rgba(255,255,255,.8)}
+.ibtns{position:absolute;right:16px;bottom:16px;display:flex;gap:8px;opacity:0;transition:opacity .25s}
+.pcard:hover .ibtns,.pcard:focus-within .ibtns{opacity:1}
+@media(hover:none){.ibtns{opacity:1}}
+.ib{width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#0B1120;display:grid;place-items:center;cursor:pointer;text-decoration:none}
+.ib svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ib[aria-pressed=true] svg{fill:#0B1120}
+.pbody{padding:24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.pbody p{font-size:16px;color:var(--muted)}.pbody b{color:var(--text);font-weight:600;display:block}
+.pbody .tags{margin:4px 0 8px}.pbody .btn,.pbody .placeholder{margin-top:auto;align-self:flex-start}
+.by{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.av{width:32px;height:32px;border-radius:50%;display:block;flex:0 0 32px;background:url("profile.jpg") center 20%/cover no-repeat;border:1px solid var(--line)}
+
+.dark,.panelsec{--text:#fff;--muted:rgba(255,255,255,.62);--line:rgba(255,255,255,.14);--amber:#FBBF24;color:#fff}
+/* Learning Journey (dark panel + tabs) */
+.panelsec{background:#070b14 repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 9px)}
+.seg-sw{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;margin-bottom:32px}
+.seg-sw button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid transparent;background:transparent;color:var(--muted);font:500 14px var(--font);cursor:pointer;transition:color .2s}
+.seg-sw button[aria-selected=true]{border-color:var(--text);color:var(--text)}
+.panel{animation:fade .45s}.panel[hidden]{display:none}
+@keyframes fade{from{opacity:0}}
+.panel ul{list-style:none;padding:0;display:grid;gap:12px;max-width:760px}
+.panel li{padding:16px 20px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03)}
+.panel li span{display:block;color:var(--muted);font-size:15px}
+.edu{margin-top:32px;display:flex}.edu .placeholder{border-radius:16px;padding:14px 20px}
+
+/* Contact */
+.contact{display:grid;gap:48px}
+@media(min-width:900px){.contact{grid-template-columns:1fr 1fr}}
+.mail{font-size:clamp(20px,3.4vw,34px);font-weight:600;letter-spacing:-.02em;word-break:break-all;display:inline-block;margin:8px 0 32px;border-bottom:1px solid var(--line)}
+.socials{display:flex;flex-wrap:wrap;gap:16px}
+.soc{display:flex;align-items:center;gap:10px}
+.round{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:var(--surface);color:var(--text);transition:box-shadow .25s}
+a.round:hover{box-shadow:0 0 24px rgba(59,130,246,.3)}
+.round svg{width:20px;height:20px;fill:currentColor}
+.round.placeholder{padding:0;border-radius:50%;min-height:48px}
+.soc .ph-t{font:400 12px var(--mono);color:var(--amber)}
+form{display:grid;gap:16px}
+label{display:grid;gap:6px;font-size:14px;color:var(--muted)}
+input,textarea{font:400 16px var(--font);color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;width:100%}
+textarea{min-height:140px;resize:vertical}
+form small{color:var(--muted);font-size:13px}
+.gh-repo{display:block;text-decoration:none}
+footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
+
+/* Scroll reveal: content stays visible without JS */
+.js .rv{opacity:0;translate:0 18px;transition:opacity .7s,translate .7s}
+.js .rv.in{opacity:1;translate:0 0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;translate:none}}
+
+/* ===== v2: every section is a bezelled "screen" on the taupe desk ===== */
+section{padding:clamp(14px,2vw,24px) 0}
+main>section:not(.hero):not(.panelsec)>.wrap,.panelsec>.wrap{border-radius:var(--r-screen);padding:clamp(28px,6vw,80px);box-shadow:0 0 0 6px #070b14,0 30px 60px rgba(0,0,0,.5)}
+main>section:not(.hero):not(.panelsec)>.wrap{background:var(--surface)}
+.panelsec{background:none}
+.panelsec>.wrap{background:#070b14 repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 9px)}
+.card:not(.pcard),.pbox{background:var(--surface-2)}
+.round,input,textarea{background:var(--surface-2)}
+h2{font-size:clamp(34px,5.4vw,64px);letter-spacing:-.045em}
+/* floating pill nav */
+.nav{padding-top:calc(12px + env(safe-area-inset-top))}
+.nav::before{inset:auto max(20px,calc(50% - 600px)) auto;top:calc(12px + env(safe-area-inset-top));height:56px;border-radius:999px;border:1px solid var(--line)}
+.bar{height:56px;padding:0 8px 0 20px}
+@media(max-width:819px){#menu{inset:calc(80px + env(safe-area-inset-top)) 0 0}}
+/* hero: taller screen, bigger glow */
+.screen{display:flex;flex-direction:column;min-height:min(88svh,780px)}
+.screen-in{flex:1;display:flex;flex-direction:column;justify-content:center}
+.orb{width:min(100%,820px);filter:blur(32px)}
+h1{letter-spacing:-.055em}
+/* contact: glow in the corner */
+#contact>.wrap{position:relative;overflow:hidden}
+#contact>.wrap::before{content:"";position:absolute;width:520px;height:520px;right:-140px;bottom:-220px;background:radial-gradient(circle,rgba(96,165,250,.5),rgba(139,92,246,.3) 50%,transparent 70%);filter:blur(30px);pointer-events:none}
+#contact>.wrap>*{position:relative}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div id="app"></div>
+
+<script>
+/* =====================================================================
+   CONFIG: edit everything about your site here. The page renders from it.
+   Anything left as "" shows as an amber [placeholder] on the page.
+   ===================================================================== */
+const CONFIG = {
+  name: "Sachin Pandey",
+  initials: "SP",
+  role: "Aspiring Data Analyst | Python & AI/ML Enthusiast",
+  headline: "Data & AI",
+  tagline: "Learning Today. Building Tomorrow. Exploring the World of Data & AI.",
+  email: "Mr.sachin.pandey1020@gmail.com",
+  bio: [
+    "Hi! I'm Sachin Pandey, an aspiring Data Analyst with a strong interest in technology, programming, and artificial intelligence.",
+    "I'm currently building my technical foundation in Python, SQL, Statistics, Data Analytics, and Machine Learning. I believe the best way to learn technology is by applying it, which is why I'm continuously working on hands-on projects and experimenting with real-world datasets.",
+    "Although I'm at the beginning of my professional journey, I'm passionate about learning, solving problems, and turning theoretical knowledge into practical solutions. My goal is to grow into a skilled data professional who can create meaningful impact through data-driven thinking."
+  ],
+  servicesNote: "Currently learning and building practical capabilities in the following areas.",
+  /* SKILL STAGES: pick one of Exploring | Learning | Practicing | Building.
+     Change these so they honestly match your current level. */
+  services: [
+    {title:"Data Analytics", stage:"Exploring", desc:"Exploring datasets, identifying patterns, performing exploratory data analysis, and communicating insights."},
+    {title:"Python Programming", stage:"Learning", desc:"Learning Python fundamentals, data structures, Pandas, NumPy, and data visualization."},
+    {title:"SQL & Database Management", stage:"Practicing", desc:"Practicing SQL queries, joins, aggregations, subqueries, and database operations."},
+    {title:"Machine Learning", stage:"Exploring", desc:"Exploring supervised and unsupervised learning, model building, and evaluation."},
+    {title:"Generative AI", stage:"Learning", desc:"Learning about large language models, prompt engineering, and AI-powered applications."}
+  ],
+  tools: ["Python","SQL","Statistics","Pandas","NumPy","Matplotlib","Data Visualization","Machine Learning","Prompt Engineering"],
+  projects: [
+    {title:"Exploratory Data Analysis – Sales Dataset", tags:["Python","Pandas","Matplotlib"],
+     did:"Used Python, Pandas, and Matplotlib to explore a sample sales dataset, identify trends, and understand customer purchasing patterns.",
+     learned:"Data cleaning, exploratory data analysis, data visualization, and extracting insights.", url:""},   // add your GitHub URL
+    {title:"SQL Business Insights Project", tags:["SQL"],
+     did:"Practiced SQL queries on a sample business database to analyze revenue, customer activity, and product performance.",
+     learned:"SQL joins, GROUP BY, aggregate functions, subqueries, and analytical thinking.", url:""},          // add your GitHub URL
+    {title:"Student Performance Prediction", tags:["Machine Learning"],
+     did:"Built a beginner-level machine learning project to explore how different factors influence student performance using a sample dataset.",
+     learned:"Data preprocessing, feature selection, model training, and model evaluation.", url:""}             // add your GitHub URL
+  ],
+  interests: [
+    "Exploring new technologies and tools.",
+    "Solving analytical and logical problems.",
+    "Building small projects to strengthen practical knowledge.",
+    "Learning about artificial intelligence and emerging technologies.",
+    "Sharing my learning journey with the tech community."
+  ],
+  links: { linkedin: "", github: "" },   // full profile URLs
+  githubUsername: "",                    // fill in to show the "Latest on GitHub" section
+  resumeUrl: ""                          // link to your resume (PDF or page)
+};
+
+/* ===== Helpers ===== */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ph = t => `<span class="placeholder" role="link" aria-disabled="true" title="Add your link">[${esc(t)}]</span>`;
+const link = (url, t, cls = "btn") => url ? `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener">${esc(t)}</a>` : "";
+const STAGES = {Exploring:1, Learning:2, Practicing:3, Building:4};
+const ICONS = [
+  '<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
+  '<path d="m8 8-5 4 5 4M16 8l5 4-5 4"/>',
+  '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',
+  '<circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 6l10 6M7 18l10-6"/>',
+  '<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>'
+];
+const HUES = [["#1D4ED8","#7C3AED"],["#4338CA","#2563EB"],["#6D28D9","#3B82F6"]];
+const gh = CONFIG.githubUsername.trim();
+const ghUrl = CONFIG.links.github || (gh ? "https://github.com/" + encodeURIComponent(gh) : "");
+
+/* Decorative dials: fine radial ticks on an arc, plus a needle ending in a dot (no data) */
+function arc(a0,a1,vb,cls){let t="";for(let i=0;i<=30;i++){const a=(a0+(a1-a0)*i/30)*Math.PI/180,r=i%5?80:72;
+  t+=`<line x1="${(100+Math.cos(a)*r).toFixed(1)}" y1="${(100+Math.sin(a)*r).toFixed(1)}" x2="${(100+Math.cos(a)*92).toFixed(1)}" y2="${(100+Math.sin(a)*92).toFixed(1)}"/>`}
+  return `<svg class="dial ${cls}" viewBox="${vb}" aria-hidden="true">${t}</svg>`}
+const dialTop=arc(180,360,"0 0 200 104","top"), dialLeft=arc(100,260,"0 0 104 200","left");
+const needle='<svg class="needle-svg" viewBox="0 0 80 80" aria-hidden="true"><line x1="4" y1="76" x2="66" y2="14"/><circle cx="66" cy="14" r="3.5"/></svg>';
+
+const I = {
+  chat:'<svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>',
+  mark:'<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',
+  heart:'<svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>'
+};
+const soc = (url, label, ph_t, path) => `<div class="soc">${url
+  ? `<a class="round" href="${esc(url)}" target="_blank" rel="noopener" aria-label="${label}"><svg viewBox="0 0 24 24" aria-hidden="true">${path}</svg></a>`
+  : `<span class="round placeholder" role="link" aria-disabled="true" aria-label="${label} (add your link)" title="Add your link"><svg viewBox="0 0 24 24" aria-hidden="true">${path}</svg></span><span class="ph-t">[${ph_t}]</span>`}</div>`;
+
+/* ===== Render ===== */
+const C = CONFIG;
+$("#app").innerHTML = `
+<header class="nav"><div class="wrap bar">
+  <a class="logo" href="#top" aria-label="${esc(C.name)}, back to top">${esc(C.initials)}</a>
+  <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h14M3 14h14"/></svg></button>
+  <nav id="menu" aria-label="Main">
+    <a href="#work">Work</a><a href="#about">About</a><a href="#learning">Learning</a>
+    <a class="btn pri" href="#contact">Contact</a>
+  </nav>
+</div></header>
+
+<main id="main">
+<section class="hero" id="top" style="padding-bottom:0"><div class="wrap">
+  <div class="screen">
+    <div class="orb" aria-hidden="true"></div>
+    <div class="screen-in">
+      <p class="t">${esc(C.name)}</p>
+      <p class="sub">${esc(C.role)}</p>
+      <div class="headline">${dialTop}${dialLeft}<div class="gauge"><small>Learning</small><h1>${esc(C.headline)}</h1></div>${needle}</div>
+      <p class="tag">${esc(C.tagline)}</p>
+      <div class="cta">
+        <a class="btn pri" href="#work">View Projects</a>
+        <a class="btn" href="#contact">Get in Touch</a>
+        ${C.resumeUrl ? link(C.resumeUrl, "Resume", "btn ghost") : ph("Add resume link")}
+      </div>
+    </div>
+    <div class="dark" aria-label="Focus areas"><span class="label">What I’m learning</span>
+      ${["Python","SQL","Statistics","Machine Learning","Generative AI"].map((t,i)=>`<span class="pill${i?"":" on"}">${t}</span>`).join("")}
+    </div>
+  </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <h2 class="rv">Selected projects</h2><p class="lead rv">Beginner-level projects on sample datasets, built to practice and learn.</p>
+  <div class="grid">${C.projects.map((p,i)=>`
+    <article class="card pcard rv" style="--c1:${HUES[i%3][0]};--c2:${HUES[i%3][1]}">
+      <div class="pbox">
+        <div class="pimg"><span class="num">${String(i+1).padStart(2,"0")}</span><h3>${esc(p.title)}</h3>
+          <div class="ibtns">
+            <a class="ib" href="#contact" aria-label="Comment on ${esc(p.title)}">${I.chat}</a>
+            <button class="ib tog" aria-pressed="false" aria-label="Bookmark ${esc(p.title)}">${I.mark}</button>
+            <button class="ib tog" aria-pressed="false" aria-label="Like ${esc(p.title)}">${I.heart}</button>
+          </div></div>
+        <div class="pbody">
+          <p><b>What I did</b>${esc(p.did)}</p><p><b>Key learning</b>${esc(p.learned)}</p>
+          <div class="tags">${p.tags.map(t=>`<span class="pill">${esc(t)}</span>`).join("")}</div>
+          ${p.url ? link(p.url, "View Project on GitHub") : ph("Add project link")}
+        </div></div>
+      <div class="by"><span class="av" role="img" aria-label="${esc(C.name)}"></span>${esc(C.name)}</div>
+    </article>`).join("")}</div>
+</div></section>
+
+<section id="about"><div class="wrap about">
+  <div class="rv"><h2>About</h2>${C.bio.map(p=>`<p>${esc(p)}</p>`).join("")}
+    <div class="tags">${C.tools.map(t=>`<span class="pill">${esc(t)}</span>`).join("")}</div></div>
+  <div class="photo rv"><img src="profile.jpg" alt="${esc(C.name)}" loading="lazy"></div>
+</div></section>
+
+<section id="learning"><div class="wrap">
+  <h2 class="rv">What I’m learning</h2><p class="lead rv">${esc(C.servicesNote)}</p>
+  <div class="grid">${C.services.map((s,i)=>{const k=STAGES[s.stage]||1;return `
+    <article class="card rv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[i%5]}</svg>
+      <h3>${esc(s.title)}</h3><p>${esc(s.desc)}</p>
+      <div class="stage" role="img" aria-label="Stage: ${esc(s.stage)}, ${k} of 4"><span class="segs" aria-hidden="true">${[1,2,3,4].map(n=>`<i class="seg${n<=k?" on":""}" style="--i:${n}"></i>`).join("")}</span><span class="label">${esc(s.stage)}</span></div>
+    </article>`}).join("")}</div>
+</div></section>
+
+<section class="panelsec" id="journey"><div class="wrap">
+  <h2 class="rv">Learning journey</h2>
+  <div class="seg-sw rv" role="tablist" aria-label="Learning journey">
+    ${["Focus Areas","Interests","Tools"].map((t,i)=>`<button role="tab" id="tab${i}" aria-controls="pan${i}" aria-selected="${!i}" tabindex="${i?-1:0}">${t}</button>`).join("")}
+  </div>
+  <div class="panel" role="tabpanel" id="pan0" aria-labelledby="tab0"><ul>${C.services.map(s=>`<li><strong>${esc(s.title)}</strong><span>${esc(s.desc)}</span></li>`).join("")}</ul></div>
+  <div class="panel" role="tabpanel" id="pan1" aria-labelledby="tab1" hidden><ul>${C.interests.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div>
+  <div class="panel" role="tabpanel" id="pan2" aria-labelledby="tab2" hidden><div class="tags" style="margin:0">${C.tools.map(t=>`<span class="pill">${esc(t)}</span>`).join("")}</div></div>
+  <div class="edu">${ph("Add education / certifications")}</div>
+</div></section>
+
+${gh ? `<section id="github"><div class="wrap"><h2 class="rv">Latest on GitHub</h2>
+  <div class="grid" id="ghlist" aria-live="polite"><p class="muted">Loading repositories…</p></div></div></section>` : ""}
+
+<section id="contact"><div class="wrap contact">
+  <div class="rv"><h2>Let’s connect</h2>
+    <p class="muted">Questions, advice or ideas for a beginner project? I’d be glad to hear from you.</p>
+    <a class="mail" href="mailto:${esc(C.email)}">${esc(C.email)}</a>
+    <div class="socials">
+      ${soc(C.links.linkedin,"LinkedIn","Add LinkedIn Profile",'<path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6c.6-1 1.9-1.9 3.9-1.9 4 0 4.8 2.6 4.8 6V21h-4v-5c0-1.3 0-2.9-1.8-2.9S13.5 14.500 13.500 16v5h-4z"/>')}
+      ${soc(ghUrl,"GitHub","Add GitHub Profile",'<path d="M12 2a10 10 0 0 0-3.2 19.500c.5.100.7-.2.7-.5v-1.800c-2.800.6-3.400-1.200-3.400-1.200-.5-1.100-1.100-1.500-1.100-1.500-.9-.6.100-.6.100-.6 1 .1 1.500 1 1.500 1 .9 1.500 2.300 1.100 2.900.8.100-.6.300-1.100.6-1.300-2.200-.3-4.600-1.100-4.600-5 0-1.100.4-2 1-2.700-.1-.3-.4-1.300.1-2.700 0 0 .8-.3 2.700 1a9.300 9.300 0 0 1 5 0c1.900-1.300 2.700-1 2.700-1 .5 1.400.2 2.400.1 2.700.6.700 1 1.600 1 2.700 0 3.900-2.400 4.700-4.600 5 .4.300.7.900.7 1.800v2.700c0 .3.200.6.700.5A10 10 0 0 0 12 2z"/>')}
+    </div></div>
+  <form class="rv" id="form">
+    <label>Name<input name="n" autocomplete="name" required></label>
+    <label>Email<input name="e" type="email" autocomplete="email" required></label>
+    <label>Message<textarea name="m" required></textarea></label>
+    <button class="btn pri" type="submit">Send message</button>
+    <small>This opens your email app with the message filled in. Nothing is sent from this page.</small>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>© <span id="yr"></span> ${esc(C.name)}</span>
+  <span>${esc(C.tagline)}</span>
+  <a href="#top">Back to top</a>
+</div></footer>`;
+
+/* ===== Behaviour ===== */
+document.documentElement.classList.add("js");
+$("#yr").textContent = new Date().getFullYear();
+
+// Mobile menu: Escape closes, Tab stays inside while open
+const menu = $("#menu"), burger = $(".burger");
+function setMenu(open) {
+  menu.classList.toggle("open", open);
+  burger.setAttribute("aria-expanded", open);
+  burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  document.body.style.overflow = open ? "hidden" : "";
+}
+burger.onclick = () => setMenu(!menu.classList.contains("open"));
+menu.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+document.addEventListener("keydown", e => {
+  if (!menu.classList.contains("open")) return;
+  if (e.key === "Escape") { setMenu(false); burger.focus(); }
+  if (e.key === "Tab") {
+    const f = [burger, ...menu.querySelectorAll("a")], i = f.indexOf(document.activeElement);
+    e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+  }
+});
+matchMedia("(min-width:820px)").addEventListener("change", () => setMenu(false));
+
+// Scroll reveal (everything shows immediately if IntersectionObserver is missing)
+const rv = document.querySelectorAll(".rv");
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add("in"); en.target.querySelectorAll(".stage").forEach(s => s.classList.add("in")); io.unobserve(en.target); }
+  }), {threshold: .15});
+  rv.forEach(el => io.observe(el));
+} else { rv.forEach(el => { el.classList.add("in"); el.querySelectorAll(".stage").forEach(s => s.classList.add("in")); }); }
+
+// Tabs with arrow-key navigation and roving tabindex
+const tabs = [...document.querySelectorAll("[role=tab]")];
+function pick(i, focus) {
+  tabs.forEach((t, j) => {
+    t.setAttribute("aria-selected", i === j); t.tabIndex = i === j ? 0 : -1;
+    $("#" + t.getAttribute("aria-controls")).hidden = i !== j;
+  });
+  if (focus) tabs[i].focus();
+}
+tabs.forEach((t, i) => {
+  t.onclick = () => pick(i);
+  t.onkeydown = e => {
+    const k = {ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1}[e.key];
+    if (k !== undefined) { e.preventDefault(); pick((k + tabs.length) % tabs.length, true); }
+  };
+});
+
+// Like / bookmark toggles
+document.querySelectorAll(".tog").forEach(b => b.onclick = () => b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"));
+
+// Contact form builds a mailto: link
+$("#form").onsubmit = e => {
+  e.preventDefault();
+  const f = e.target, n = f.n.value.trim(), em = f.e.value.trim();
+  location.href = "mailto:" + C.email + "?subject=" + encodeURIComponent("Portfolio message from " + n) +
+    "&body=" + encodeURIComponent(f.m.value.trim() + "\n\n" + n + " (" + em + ")");
+};
+
+// Orb follows the pointer slightly (fine pointers only, not with reduced motion)
+if (matchMedia("(pointer:fine)").matches && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
+  const orb = $(".orb");
+  addEventListener("pointermove", e => {
+    orb.style.setProperty("--mx", ((e.clientX / innerWidth - .5) * 40) + "px");
+    orb.style.setProperty("--my", ((e.clientY / innerHeight - .5) * 30) + "px");
+  });
+}
+
+// Optional GitHub repos (only when CONFIG.githubUsername is set)
+if (gh) (async () => {
+  const box = $("#ghlist");
+  try {
+    const r = await fetch("https://api.github.com/users/" + encodeURIComponent(gh) + "/repos?sort=updated&per_page=12");
+    if (!r.ok) throw new Error(r.status);
+    const repos = (await r.json()).filter(x => !x.fork).slice(0, 6);
+    box.innerHTML = repos.length ? repos.map(x => `
+      <a class="card gh-repo" href="${esc(x.html_url)}" target="_blank" rel="noopener">
+        <h3>${esc(x.name)}</h3><p>${x.description ? esc(x.description) : ""}</p>
+        ${x.language ? `<span class="pill">${esc(x.language)}</span>` : ""}</a>`).join("")
+      : '<p class="muted">No public repositories to show yet.</p>';
+  } catch (err) {
+    box.innerHTML = '<p class="muted">Couldn’t load repositories right now. You may be offline or rate-limited, so please try again later.</p>';
+  }
+})();
+</script>
+</body>
+</html>
